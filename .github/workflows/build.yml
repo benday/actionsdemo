@@ -38,7 +38,7 @@ jobs:
 
     steps:
     - uses: actions/checkout@v6
-    - uses: actions/cache@v5
+    - uses: actions/cache@v6
       with:
         path: ~/.npm
         key: npm-packages-${{ hashFiles('**/package-lock.json') }}
@@ -89,13 +89,13 @@ jobs:
     - name: Install dependencies for .net core
       run: dotnet restore
     - name: edit connection string
-      uses: benday-inc/edit-dbconnstr-in-appsettings@v1.1
+      uses: benday-inc/edit-dbconnstr-in-appsettings@v2
       with:
         pathtosettingsfile: '${{ github.workspace }}/Benday.Demo123/src/Benday.Demo123.WebUi/appsettings.json'
         name: "default"
         connectionstring: "default conn string 123"
     - name: Edit property string value in appsettings.json
-      uses: benday-inc/set-property-value-in-appsettings@v1.1
+      uses: benday-inc/set-property-value-in-appsettings@v3
       with:
         pathtosettingsfile: '${{ github.workspace }}/Benday.Demo123/src/Benday.Demo123.WebUi/appsettings.json'
         keyname1: 'keylevel1'

@@ -85,13 +85,14 @@ jobs:
     # - name: Install dependencies for .net core
     #   run: dotnet restore
     - name: Download artifact from a github workflow
-      uses: benday-inc/download-latest-artifact@v1.0.1
+      uses: benday-inc/download-latest-artifact@v3
       with:
         token: '${{ env.MYGITHUBTOKEN }}'
         repository_owner: 'benday'
         repository_name: 'actionsdemo'
         workflow_name: 'build'
         branch_name: 'master'
+        artifact_name: 'build-output'
         download_path: '${{ github.workspace }}/temp'
         download_filename: 'actionsdemo-artifact.zip'
     - name: run an ls -l after download
@@ -105,13 +106,13 @@ jobs:
       run: ls -lR
       working-directory: '${{ github.workspace }}'
     - name: Edit .net core database connection string in appsettings.json
-      uses: benday-inc/edit-dbconnstr-in-appsettings@v1.1
+      uses: benday-inc/edit-dbconnstr-in-appsettings@v2
       with:
         name: 'default'
         connectionstring: 'Server=localhost; Database=Benday.Demo123; User Id=sa; TrustServerCertificate=true; Password=${{ secrets.SQL_SERVER_PASSWORD }};'
         pathtosettingsfile: '${{ github.workspace }}/actionsdemo-artifact/appsettings.json'          
     - name: Deploy EF Core migrations from a DLL
-      uses: benday-inc/deploy-ef-core-migration@v1.0
+      uses: benday-inc/deploy-ef-core-migration@v3
       with:
         path_to_directory: '${{ github.workspace }}/actionsdemo-artifact'
         migrations_dll: 'Benday.Demo123.Api.dll'
